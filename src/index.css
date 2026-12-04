@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+/* `touch:` targets devices without hover (phones, tablets). Tailwind's own
+   `hover:` variants only apply on devices that can hover. */
+@custom-variant touch (@media (hover: none));
+
+@theme {
+  --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Titles */
+  --font-display: 'Josefin Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Labels — Myriad Pro from the Adobe Fonts kit in index.html, Source Sans 3 if it can't load */
+  --font-label: 'myriad-pro', 'Myriad Pro', 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Neutral palette — lets photography and renders carry the colour. */
+  --color-paper: #f4f4f2;
+  --color-paper-2: #ebebe8;
+  --color-mist: #e2e2de;
+  --color-line: #d6d6d1;
+  --color-graphite: #66665f;
+  --color-steel: #3b3b38;
+  --color-ink: #111111;
+  --color-ink-2: #1a1a19;
+  --color-ink-3: #2a2a28;
+  --color-ash: #9b9b95;
+
+  /* Fluid type scale — same proportions from 360px phones to 2560px monitors. */
+  /* The 10.4vw cap keeps each all-caps hero line on one line on phones. */
+  --text-display: clamp(2rem, min(1.2rem + 7.6vw, 10.4vw), 9.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.01em;
+  --text-title: clamp(2.5rem, 1.4rem + 4.6vw, 6.5rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.005em;
+  --text-heading: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: 0;
+  --text-lead: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --text-lead--line-height: 1.25;
+  --text-lead--letter-spacing: -0.02em;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.1em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Page container: 16px gutters on phones, up to 56px on large screens. */
+@utility shell {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+/* Inside a shell, runs out to the container's edges (the screen edges below
+   1680px) — used for an extra-large image. Its caption stays on the grid. */
+@utility bleed {
+  margin-inline: calc(var(--shell-pad) * -1);
+  & > figcaption {
+    padding-inline: var(--shell-pad);
+  }
+}
+
+/* Small uppercase label used for metadata (Myriad Pro). */
+@utility eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* Mono variant — kept only for the "Industrial Designer" role label. */
+@utility eyebrow-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Titles: Josefin Sans, all caps. */
+@utility title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+/* Technical grid texture for in-progress work. */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Horizontal scrollers (the slideshow) — still scrollable, no visible bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  :root {
+    --shell-pad: clamp(1rem, 0.4rem + 3vw, 3.5rem);
+  }
+
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+  }
+
+  .btn-solid {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .btn-outline {
+    border: 1px solid currentColor;
+  }
+
+  .btn-light {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  @media (hover: hover) {
+    .btn-solid:hover {
+      background: var(--color-steel);
+    }
+    .btn-outline:hover {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-paper);
+    }
+    .btn-light:hover {
+      background: var(--color-mist);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

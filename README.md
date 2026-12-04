@@ -1,60 +1,89 @@
-# D-Sewhuk Personal Dashboard
+﻿# Industrial Design Portfolio
 
-A dark, minimal personal productivity dashboard hosted via GitHub Pages. Built with plain HTML, CSS, and JavaScript — no frameworks, no backend, no dependencies.
+React + Vite + Tailwind CSS v4 + framer-motion. Built to feel equally native on a desktop monitor and a phone.
 
-## Live Site
-
-[https://d-sewhuk.github.io/-D-Sewhuk.github.io/](https://d-sewhuk.github.io/-D-Sewhuk.github.io/)
-
-## Features
-
-- **Ambient Clock** — Live time updated every second with a greeting that changes based on time of day (morning / afternoon / evening)
-- **Ambient Background** — Full-screen background that subtly shifts color temperature throughout the day (dawn, day, dusk, night)
-- **Weather Widget** — Current temperature and conditions via the [Open-Meteo API](https://open-meteo.com/) using browser geolocation (no API key required)
-- **Notes** — Multi-tab notepad with auto-save to `localStorage`
-- **Gym Tracker** — GitHub-style activity heatmap for the past year, personal records (PR) table with editable lifts, and current/longest streak counters
-- **Calendar** — Monthly calendar view with click-to-add events, month navigation, all stored in `localStorage`
-- **Daily To-Do** — Task checklist that automatically resets each new day
-- **Word of the Day** — Rotates daily through a curated list of interesting words with definitions and examples
-
-## Tech Stack
-
-| Layer | Details |
-|---|---|
-| Frontend | HTML5, CSS3, Vanilla JavaScript |
-| Storage | `localStorage` (fully offline except weather) |
-| Weather API | [Open-Meteo](https://open-meteo.com/) — free, no key needed |
-| Hosting | GitHub Pages |
-| Font | [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) via Google Fonts |
-
-## Local Development
-
-No build step required. Just open the file directly in your browser:
+## Run it
 
 ```bash
-# Clone the repo
-git clone https://github.com/D-Sewhuk/-D-Sewhuk.github.io.git
-
-# Open in browser
-open index.html
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # production build in dist/
+npm run preview    # serve the production build locally
 ```
 
-Or serve it locally:
+## Where to edit
+
+| What | File |
+| --- | --- |
+| Projects (all content, images, order) | `src/data/projects.js` |
+| Name, email, hero headline, About page, résumé, socials | `src/data/site.js` |
+| Project images | `public/projects/<slug>/` |
+| Beyond Design (hobbies + bike trip page) | `src/data/beyond.js`, photos in `public/beyond/` |
+| Résumé PDF | `public/resume.pdf` |
+| Colours, type scale, spacing tokens | `src/index.css` (`@theme`) |
+
+### Adding a project
+
+1. Create `public/projects/<your-slug>/` and drop your images in (`.jpg`, `.webp`, `.png`, `.avif`).
+2. In `src/data/projects.js`, copy an existing project object and change its `slug`, text and image paths.
+3. `status: 'complete'` puts it in **Selected Work**. `status: 'in-progress'` puts it in **In Progress** — add a `progress` block (`phase`, `percent`, `next`, `updated`).
+
+Each project page has three optional sections — `challenge`, `process`, `solution` — and each accepts:
+
+- `lead` — one large opening sentence
+- `body` — paragraphs
+- `stats` (`{ value, label }`) or `specs` (`{ label, value }`)
+- `media` — images and before/after sliders, laid out automatically:
+  portrait images pair up side by side, landscape images run full width, everything stacks on phones.
+
+Image entries need their real pixel `width` and `height` (this reserves space so the page doesn't jump while loading). Add `full: '/path/to/huge.jpg'` to serve a higher-resolution file in the lightbox only.
+
+### Beyond Design
+
+The personal section at the end of the About page (just above the contact footer). Edit `src/data/beyond.js`:
+
+- `title` — the section name, also used in the menu.
+- `featured` — the large bike-trip card and its page at `/about/coast-to-coast`: headline, stats (miles, days, start, finish), cover photo, route map, story `sections` and `gallery`.
+- `items` — hobby cards: `title`, `caption` and `image`.
+
+Anything in `[square brackets]` is a placeholder to replace.
+
+### Preparing photos
+
+Camera and phone photos are often 5–15 MB. Shrink them before adding them to the site:
 
 ```bash
-npx serve .
+npm run photo -- "C:/path/to/IMG_1234.jpeg" public/beyond/my-photo.webp
 ```
 
-## Deployment
+It fixes rotation, resizes to fit within 2000 px, saves a compressed WebP, strips hidden metadata (including GPS location), and prints the width and height to put in the data file.
 
-Pushes to `main` automatically deploy via GitHub Pages.
+### Placeholders
 
-```bash
-git add .
-git commit -m "your message"
-git push
+The images in `public/` are generated stand-ins. Regenerate them with `npm run placeholders`, or just overwrite them with your own work.
+
+## What's inside
+
+```
+src/
+  data/           projects.js, site.js — the only files you normally touch
+  lib/            project helpers + shared motion tokens
+  hooks/          scroll memory, focus trap, scroll lock
+  components/
+    layout/       Header, MobileMenu (slide-out), Footer, Page transition
+    projects/     ProjectCard, WipCard, SectionHeader
+    media/        Figure, MediaGrid, Lightbox (+ provider), BeforeAfterSlider
+    ui/           Magnetic button, StatusBadge, ProgressMeter, Icons
+  pages/          Home, ProjectPage, About, NotFound
 ```
 
----
+## Interaction notes
 
-Built by [D-Sewhuk](https://github.com/D-Sewhuk)
+- **Lightbox** — desktop: click or scroll to zoom, drag to pan, click outside / `Esc` to close, `←` `→` to browse. Touch: pinch or double-tap to zoom, swipe down to close, swipe sideways to browse.
+- **Before/after slider** — mouse drag anywhere, touch swipe sideways (vertical swipes still scroll the page), tap to jump, arrow keys / `Home` / `End`.
+- **Cards** — lift and reveal metadata on hover; on touch devices the `+` button reveals it.
+- All motion respects the OS "reduce motion" setting.
+
+## Deploying
+
+Any static host works (Vercel, Netlify, Cloudflare Pages). Because the site uses client-side routes (`/work/...`, `/about`), configure the host to serve `index.html` for unknown paths. For GitHub Pages under a sub-path, set `base: '/repo-name/'` in `vite.config.js` — all image and résumé paths already follow it.

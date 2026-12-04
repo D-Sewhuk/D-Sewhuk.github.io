@@ -149,7 +149,9 @@ export const beyond = {
     {
       title: 'Snowboarding',
       caption: 'My favorite winter hobby, and a great way to build some resilience.',
-      image: photo('snowboarding.svg', 1600, 2000, '[Describe the photo]'),
+      image: photo('snowboarding.webp', 1143, 2000, 'Snowboarding at night on a lit trail, seen from behind beside the terrain park jumps'),
+      // Tall phone photo: keep the lower part in frame so the board isn't cut off.
+      position: '50% 70%',
     },
     {
       title: 'Fishing',
@@ -160,7 +162,7 @@ export const beyond = {
       title: 'Weightlifting',
       caption:
         'Lifting weights keeps me grounded. I’ve been lifting weights for 8 years in between sports seasons and other commitments.',
-      image: photo('weightlifting.svg', 1600, 2000, '[Describe the photo]'),
+      // No photo yet: the card shows a plain grey box. Add `image: photo(…)` to fill it.
     },
   ],
 }

@@ -143,9 +143,6 @@ const JOBS = [
   ['projects/vela/prototype-01.svg', 'backpack', 'proto', 'portrait', 'Muslin prototype'],
 
 
-  // Beyond Design — photo stand-ins (no product shape)
-  ['beyond/snowboarding.svg', null, 'photo', 'portrait', 'Snowboarding'],
-  ['beyond/weightlifting.svg', null, 'photo', 'portrait', 'Weightlifting'],
 
   ['projects/posture-guard/hero.svg', 'earpiece', 'render-dark', 'wide', 'Studio render'],
 ]

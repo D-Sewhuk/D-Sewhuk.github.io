@@ -8,7 +8,9 @@ import HobbyCard from './HobbyCard'
 export default function BeyondSection() {
   const { open } = useLightbox()
   const { title, intro, featured, items } = beyond
-  const photos = items.map((item) => ({ ...item.image, caption: item.title }))
+  // Only cards with a photo go into the lightbox; cards without one show a grey box.
+  const withPhotos = items.filter((item) => item.image)
+  const photos = withPhotos.map((item) => ({ ...item.image, caption: item.title }))
 
   return (
     <section
@@ -26,7 +28,7 @@ export default function BeyondSection() {
         <ul className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-24 lg:grid-cols-4 lg:gap-x-8">
           {items.map((item, i) => (
             <li key={item.title}>
-              <HobbyCard item={item} index={i} onOpen={() => open(photos, i)} />
+              <HobbyCard item={item} index={i} onOpen={() => open(photos, withPhotos.indexOf(item))} />
             </li>
           ))}
         </ul>

@@ -4,7 +4,7 @@ import { useParams } from 'react-router'
 import Page from '../components/layout/Page'
 import Figure from '../components/media/Figure'
 import { useLightbox } from '../components/media/LightboxProvider'
-import CaseSection, { SectionIntro } from '../components/sections/CaseSection'
+import CaseSection, { PendingNote, SectionIntro } from '../components/sections/CaseSection'
 import { BackLink, NextLink } from '../components/sections/PageLinks'
 import ProgressMeter from '../components/ui/ProgressMeter'
 import StatusBadge from '../components/ui/StatusBadge'
@@ -16,15 +16,13 @@ function SolutionPending({ number, title, progress }) {
   return (
     <section aria-labelledby="solution-heading" className="shell mt-24 md:mt-40">
       <SectionIntro number={number} title={title} id="solution-heading">
-        <div className="border border-dashed border-ink/25 bg-paper-2/60 p-6 md:p-10">
-          <StatusBadge tone="light" />
-          <p className="text-lead mt-5 font-medium">The {title.toLowerCase()} is still in development.</p>
+        <PendingNote title={title}>
           {progress?.next && (
             <p className="mt-3 text-steel">
               Next up: {progress.next.toLowerCase()}. Last updated {progress.updated}.
             </p>
           )}
-        </div>
+        </PendingNote>
       </SectionIntro>
     </section>
   )

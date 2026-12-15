@@ -9,7 +9,7 @@
 //
 // Every section (challenge / process / solution) is optional. Add
 // `stages: [{ title: 'Paper Modeling', ... }]` for extra sections between
-// Process & Research and Final Solution. Every section's `media` list accepts:
+// Process and Final Solution. Every section's `media` list accepts:
 //   - an image:        img('file.jpg', width, height, 'Alt text', 'Caption')
 //   - a before/after:  { type: 'compare', before: img(...), after: img(...),
 //                        beforeLabel, afterLabel, caption }
@@ -222,7 +222,7 @@ export const projects = [
     discipline: 'Transportation',
     tools: ['Sketching', 'Foam and clay modeling', 'CAD (Fusion 360)', '3D printing', 'Laser cutting'],
     cover: steer('cover.webp', 1203, 902, 'The Steer: a painted metallic blue model pickup truck with black wheels, on a white background'),
-    sectionTitles: { challenge: 'The Problem', process: 'Process' },
+    sectionTitles: { challenge: 'The Problem' },
     sections: {
       challenge: {
         lead: 'Pickup trucks have gotten too big, too expensive, and too complicated for everyday use.',
@@ -331,10 +331,10 @@ export const projects = [
     discipline: 'Soft Goods',
     tools: ['Sketching', 'Patterning', 'Paper modeling', 'Muselin modeling', 'Sewing'],
     cover: vela(
-      'sketches-04.webp',
-      1408,
-      1061,
-      'Three-quarter pencil sketch of the backpack with a water bottle tucked into its side pocket',
+      'cover.webp',
+      2000,
+      1500,
+      'The finished navy tech backpack on white, seen from the front three-quarter with its flat front pocket and the zipper running over the top',
     ),
     // Rename any standard section heading for this project only.
     sectionTitles: { solution: 'Final Product' },
@@ -374,7 +374,7 @@ export const projects = [
           ),
         ],
       },
-      // Extra sections after Process & Research, in order.
+      // Extra sections after Process, in order.
       stages: [
         {
           title: 'Paper Modeling',
@@ -535,7 +535,7 @@ export const projects = [
     tagline: 'Headphones with replaceable, interchangeable parts, made modular to give them a longer life.',
     year: '2025',
     discipline: 'Sustainable Electronics',
-    sectionTitles: { challenge: 'The Problem', process: 'Process' },
+    sectionTitles: { challenge: 'The Problem' },
     cover: morph(
       'cover.webp',
       1872,
@@ -811,6 +811,11 @@ export const projects = [
     year: '2026',
     discipline: 'Wearables',
     tools: ['Sketching', 'Modeling', 'Fusion 360', 'Figma', '3D scanning'],
+    progress: {
+      phase: 'Building User Interface',
+      percent: 70,
+      updated: 'Dec 2026',
+    },
     cover: posture(
       'cover.webp',
       1003,
@@ -840,8 +845,8 @@ export const projects = [
         media: [
           posture(
             'form-studies.webp',
-            1500,
             2000,
+            1500,
             'Five small white clay form studies of the ear hook, each with a different curve, on a gridded cutting mat',
           ),
           posture(
@@ -857,20 +862,8 @@ export const projects = [
       stages: [
         {
           title: 'User Interface',
-          media: [
-            posture(
-              'ui-01.webp',
-              1218,
-              749,
-              'Companion app screens laid out side by side: a home screen with a green Good posture status, device settings with an alert timer and sensitivity options, two versions of an analytics screen with a posture score, charts and a weekly overview, and a blank account settings screen',
-            ),
-            posture(
-              'ui-02.webp',
-              1188,
-              715,
-              'Refined companion app screens linked by prototype arrows: the home screen connects to a stats screen with charts and achievements, a profile screen with device and usage details, and a posture timer screen with sensitivity presets',
-            ),
-          ],
+          // Being reworked: left open for new screens.
+          media: [],
         },
       ],
       solution: {

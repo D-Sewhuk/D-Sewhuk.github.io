@@ -2,7 +2,7 @@ import { projects } from '../data/projects'
 
 export const SECTIONS = [
   { key: 'challenge', title: 'The Challenge' },
-  { key: 'process', title: 'Process & Research' },
+  { key: 'process', title: 'Process' },
   { key: 'solution', title: 'Final Solution' },
 ]
 
@@ -29,7 +29,7 @@ export const sectionTitle = (project, key) =>
   project.sectionTitles?.[key] ?? SECTIONS.find((s) => s.key === key).title
 
 /**
- * A project's sections in page order: The Challenge, Process & Research,
+ * A project's sections in page order: The Challenge, Process,
  * any extra `stages` (each with its own title), then Final Solution.
  * Missing sections are skipped.
  */

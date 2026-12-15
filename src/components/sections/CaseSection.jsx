@@ -1,6 +1,18 @@
 import { motion } from 'framer-motion'
 import { reveal } from '../../lib/motion'
 import MediaGrid from '../media/MediaGrid'
+import StatusBadge from '../ui/StatusBadge'
+
+/** Dashed "still in development" note for a section with nothing in it yet. */
+export function PendingNote({ title, children }) {
+  return (
+    <div className="border border-dashed border-ink/25 bg-paper-2/60 p-6 md:p-10">
+      <StatusBadge tone="light" />
+      <p className="text-lead mt-5 font-medium">The {title.toLowerCase()} is still in development.</p>
+      {children}
+    </div>
+  )
+}
 
 /** Numbered label on the left, content on the right — the case-study rhythm. */
 export function SectionIntro({ number, title, id, children }) {
@@ -19,15 +31,22 @@ export function SectionIntro({ number, title, id, children }) {
 
 /**
  * One story section: optional lead, paragraphs, stats or specs, then media.
+ * A section with none of those yet shows a "still in development" note.
  * Used by project pages and the Beyond Design trip page.
  */
 export default function CaseSection({ id, number, title, section, onOpen }) {
   const { lead, body = [], stats, specs, media = [] } = section
   const headingId = `${id}-heading`
+  const empty = !lead && !body.length && !stats && !specs && !media.length
 
   return (
     <section aria-labelledby={headingId} className="shell mt-24 md:mt-40">
       <SectionIntro number={number} title={title} id={headingId}>
+        {empty && (
+          <motion.div {...reveal()}>
+            <PendingNote title={title} />
+          </motion.div>
+        )}
         <motion.div {...reveal()}>
           {lead && <p className="text-lead font-medium">{lead}</p>}
           {body.map((paragraph, i) => (

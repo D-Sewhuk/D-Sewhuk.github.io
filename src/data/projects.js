@@ -23,6 +23,9 @@
 //                      — a collapsible list (parts, specs) under the text column
 //   - a row:           { type: 'row', items: [img(...), ...], caption }
 //                      — a few photos side by side at one height, none cropped
+//   - a document:      { type: 'document', title, description, pages: [img(...), ...] }
+//                      — pages of a PDF (a tech pack) saved as images, closed
+//                      by default; give each page a caption for its title
 // Portrait images sit side by side in pairs; landscape images run full width.
 // Add `span: 'full'` or `span: 'half'` to an image to override that, or
 // `span: 'bleed'` to run a wide image edge to edge as a section's hero.
@@ -320,87 +323,206 @@ export const projects = [
   },
 
   {
-    slug: 'posture-guard',
+    slug: 'vela',
     status: 'complete',
-    title: 'Posture Guard',
-    tagline: 'A wearable device that gently reminds users of their posture during long work sessions.',
+    title: 'Tech Backpack',
+    tagline: 'A backpack made to carry a mobile workstation.',
     year: '2026',
-    discipline: 'Wearables',
-    tools: ['Sketching', 'Modeling', 'Fusion 360', 'Figma', '3D scanning'],
-    cover: posture(
-      'cover.webp',
-      1003,
-      752,
-      'A render of Posture Guard: a glossy black C-shaped earpiece with a small button and five glowing lights along its edge',
+    discipline: 'Soft Goods',
+    tools: ['Sketching', 'Patterning', 'Paper modeling', 'Muselin modeling', 'Sewing'],
+    cover: vela(
+      'sketches-04.webp',
+      1408,
+      1061,
+      'Three-quarter pencil sketch of the backpack with a water bottle tucked into its side pocket',
     ),
-    hero: posture(
-      'final-02.webp',
-      1796,
-      1006,
-      'A pair of Posture Guard earpieces side by side: glossy black hooks, each with a small button and a column of five glowing lights on its outer edge',
-    ),
-    sectionTitles: { challenge: 'The Problem' },
+    // Rename any standard section heading for this project only.
+    sectionTitles: { solution: 'Final Product' },
     sections: {
       challenge: {
-        lead: 'Working from a laptop or computer is terrible for your posture.',
+        lead: 'It’s near impossible for a backpack to look subtle and still hold a laptop this big.',
         body: [
-          'Students and workers who spend long hours in front of a screen don’t realize the toll it takes on their necks until it’s hurting. The industry lacks preventative measures for this.',
+          'Most backpacks on the current market that will hold a laptop this large look bulky and awkward. The few that don’t are highly priced.',
         ],
       },
       process: {
-        lead: 'How can a wearable device correct neck posture before it gets to the point of hurting?',
-        body: [
-          'Neck braces and large wearables exist, but nobody wants to bring those with them to work.',
-          'Once I decided on a concept through sketching, clay modeling helped me determine a form that would be most comfortable.',
-        ],
+        lead: 'Sketching and research are done, and I’m in the middle of patterning.',
         media: [
-          posture(
-            'form-studies.webp',
-            1500,
-            2000,
-            'Five small white clay form studies of the ear hook, each with a different curve, on a gridded cutting mat',
+          vela(
+            'sketches-01.webp',
+            1073,
+            1425,
+            'A page of ten pencil sketches exploring backpack shapes: flap tops, a roll top, zippered shells and mesh side pockets',
           ),
-          posture(
-            'scan-01.webp',
-            1418,
-            901,
-            'A 3D scan of the clay ear hook model open in Fusion 360: a smooth, curved C-shaped form shown as a gray mesh',
-            '3D scan of the clay model',
+          vela(
+            'sketches-02.webp',
+            571,
+            781,
+            'A second page of backpack sketches, including an insulated food compartment and a slide-out lunchbox',
           ),
-          posture('print-01.webp', 1852, 2000, 'Two gray 3D-printed ear hook prototypes resting on a gridded cutting mat'),
+          vela(
+            'sketches-03.webp',
+            1420,
+            1098,
+            'Orthographic pencil drawing of one backpack design, showing the front, back, both sides, top and bottom',
+          ),
+          vela(
+            'sketches-04.webp',
+            1408,
+            1061,
+            'Three-quarter pencil sketch of the backpack with a water bottle tucked into its side pocket',
+          ),
         ],
       },
+      // Extra sections after Process & Research, in order.
       stages: [
         {
-          title: 'User Interface',
+          title: 'Paper Modeling',
           media: [
-            posture(
-              'ui-01.webp',
-              1218,
-              749,
-              'Companion app screens laid out side by side: a home screen with a green Good posture status, device settings with an alert timer and sensitivity options, two versions of an analytics screen with a posture score, charts and a weekly overview, and a blank account settings screen',
+            vela(
+              'paper-model-worn.webp',
+              1500,
+              2000,
+              'Side view of the paper model being worn over a gray hoodie, showing how far it sits off the back',
             ),
-            posture(
-              'ui-02.webp',
-              1188,
-              715,
-              'Refined companion app screens linked by prototype arrows: the home screen connects to a stats screen with charts and achievements, a profile screen with device and usage details, and a posture timer screen with sensitivity presets',
+            vela(
+              'paper-model-01.webp',
+              1500,
+              2000,
+              'Full-size paper model of the backpack body, built from white paper and masking tape, standing on a cutting mat',
             ),
+          ],
+        },
+        {
+          title: 'First Muselin Prototype',
+          media: [
+            vela(
+              'model-01-pattern.webp',
+              2000,
+              1302,
+              'Labeled paper pattern pieces laid out on a table: gussets, main body panels, shoulder straps, pockets and the laptop pocket',
+            ),
+            vela(
+              'model-01.webp',
+              2000,
+              1331,
+              'The sewn first model in two pieces: a boxy laptop pocket on the left and the main body with shoulder straps on the right',
+            ),
+          ],
+        },
+        {
+          title: 'Second Muselin Prototype',
+          media: [
+            vela(
+              'model-02-pattern.webp',
+              2000,
+              1432,
+              'Revised paper pattern pieces for the second model laid out on a gridded cutting mat, each one labeled',
+            ),
+            vela(
+              'model-02-pinned.webp',
+              2000,
+              1500,
+              'Paper pattern pieces pinned onto fabric before cutting: front pocket, side panel, bottom pocket and the top and bottom gussets',
+            ),
+            vela('model-02-worn.webp', 1500, 2000, 'Back view of the second model being worn over a maroon hoodie'),
+            vela('model-02.webp', 1500, 2000, 'The second model lying on a white backdrop, showing its boxy shape and front panel'),
+          ],
+        },
+        {
+          title: 'Third Prototype',
+          media: [
+            {
+              // Photos side by side, left to right, all at one height.
+              type: 'row',
+              items: [
+                vela(
+                  'prototype-03-01.webp',
+                  1500,
+                  2000,
+                  'The shoulder straps sewn from gray diamond-patterned fabric, laid flat on a cutting mat with black buckles at their ends and loose gray webbing',
+                ),
+                vela(
+                  'prototype-03-02.webp',
+                  1500,
+                  2000,
+                  'Back of the third prototype lying on a white backdrop, with the patterned shoulder straps sewn on over a cream canvas lining',
+                ),
+                vela(
+                  'prototype-03-03.webp',
+                  1500,
+                  2000,
+                  'Side view of the third prototype standing upright, showing a shoulder strap’s cream underside and the gray webbing and buckle at its end',
+                ),
+                vela(
+                  'prototype-03-04.webp',
+                  1326,
+                  1925,
+                  'Mirror photo of the third prototype being worn over a black T-shirt, seen from behind',
+                ),
+              ],
+            },
           ],
         },
       ],
       solution: {
-        lead: 'A wearable that gently reminds you of your bad posture.',
-        body: [
-          'The device sits on your ear and, once calibrated, gives you gentle haptic feedback when your posture is off for more than a set number of seconds.',
-        ],
         media: [
-          posture(
-            'final-03.webp',
-            1284,
-            752,
-            'The final Posture Guard earpiece with its five lights glowing and curved lines beside it showing the device vibrating',
+          vela(
+            'final-01.webp',
+            2000,
+            1500,
+            'The finished navy backpack from two angles: the front with its zippered top and flat front pocket, and the back with padded straps and a laptop sliding into its sleeve',
           ),
+          {
+            // More angles, side by side under the main photo.
+            type: 'row',
+            items: [
+              vela(
+                'final-02.webp',
+                1500,
+                2000,
+                'Side view of the finished navy backpack standing on a bed, showing its slim profile and the gray lining along the strap edge',
+              ),
+              vela(
+                'final-03.webp',
+                1500,
+                2000,
+                'Back three-quarter view of the finished backpack on a bed, with a laptop tucked into the back sleeve and the shoulder straps draped down',
+              ),
+              vela(
+                'final-04.webp',
+                1500,
+                2000,
+                'Close view of the laptop sleeve on the back of the finished backpack, with a large laptop sliding out of the navy pocket against the gray padded panel',
+              ),
+            ],
+          },
+          {
+            // Closed by default; its pages open in their own lightbox.
+            type: 'document',
+            title: 'Tech pack',
+            description: 'Colorways, flats, bill of materials, measurements and construction details.',
+            pages: [
+              ['Colorways', 'Navy, black and beige colorways with color swatches, beside photos of the finished navy backpack from the front and back'],
+              ['Front views', 'Line drawings of the front with and without the front pocket, noting the top stitching'],
+              ['Rear views', 'Line drawings of the back with and without the shoulder straps, calling out the handle, padded laptop pocket, strap assembly, top stitching and X-box stitches where the webbing attaches'],
+              ['Side views', 'Line drawings of the left and right sides, calling out the overlapping zipper pocket, laptop pocket, overlap point and webbing attachment'],
+              ['Top and bottom views', 'Line drawings of the top and bottom, calling out the handle, shoulder straps, zipper pocket, laptop pocket and top stitching'],
+              ['Interior views', 'Line drawings of the front, back and gusset interiors, showing the pockets and bias-taped seams'],
+              ['Bill of materials', 'Bill of materials table listing fabrics, bias tape, zipper, webbing, strap adjusters, EVA foam padding and thread with suppliers and quantities, plus a colorway summary table'],
+              ['Front measurements', 'Front line drawings dimensioned in inches: 18.5 in tall, 14.5 in wide at the top and 13 in at the base, with a 10.5 in square front pocket'],
+              ['Rear measurements', 'Rear line drawings dimensioned in inches, including the 16 in laptop pocket panel and the spacing of its quilted stitch lines'],
+              ['Side measurements', 'Side line drawings dimensioned in inches: 9 in deep overall, with a 5 in gusset and 2.5 in zipper panels'],
+              ['Top and bottom measurements', 'Top and bottom line drawings dimensioned in inches: 14.5 in wide and 9 in deep, with a 5 in handle'],
+              ['Inside measurements', 'Interior panel and gusset drawings dimensioned in inches, including a 16 by 14.5 in pocket and a 26 in zipper gusset'],
+              ['Shoulder strap measurements', 'Flat pattern of one shoulder strap dimensioned in inches: 21 in across the top and 19 in down the side'],
+              ['Construction details', 'Sewing operations tables for the straps, interior and outer shell, each with a description, stitches per inch, seam allowance and special instructions'],
+              ['Labels', 'Front and interior drawings marking the logo and brand label positions, with care label and brand label specifications'],
+            ].map(([caption, alt], i) => {
+              const n = String(i + 1).padStart(2, '0')
+              return vela(`tech-pack/page-${n}.webp`, 2400, 1855, `Tech pack page ${i + 1}: ${alt}`, caption)
+            }),
+          },
         ],
       },
     },
@@ -682,119 +804,89 @@ export const projects = [
   },
 
   {
-    slug: 'vela',
+    slug: 'posture-guard',
     status: 'in-progress',
-    title: 'Tech Backpack',
-    tagline: 'A backpack made to carry a mobile workstation.',
+    title: 'Posture Guard',
+    tagline: 'A wearable device that gently reminds users of their posture during long work sessions.',
     year: '2026',
-    discipline: 'Soft Goods',
-    tools: ['Sketching', 'Patterning', 'Paper modeling', 'Muselin modeling', 'Sewing'],
-    progress: {
-      phase: 'Patterning',
-      percent: 60,
-      updated: 'Nov 2026',
-      note: 'Four prototypes so far, each one closer to the final model.',
-    },
-    cover: vela(
-      'sketches-04.webp',
-      1408,
-      1061,
-      'Three-quarter pencil sketch of the backpack with a water bottle tucked into its side pocket',
+    discipline: 'Wearables',
+    tools: ['Sketching', 'Modeling', 'Fusion 360', 'Figma', '3D scanning'],
+    cover: posture(
+      'cover.webp',
+      1003,
+      752,
+      'A render of Posture Guard: a glossy black C-shaped earpiece with a small button and five glowing lights along its edge',
     ),
-    // Rename any standard section heading for this project only.
-    sectionTitles: { solution: 'Final Product' },
+    hero: posture(
+      'final-02.webp',
+      1796,
+      1006,
+      'A pair of Posture Guard earpieces side by side: glossy black hooks, each with a small button and a column of five glowing lights on its outer edge',
+    ),
+    sectionTitles: { challenge: 'The Problem' },
     sections: {
       challenge: {
-        lead: 'It’s near impossible for a backpack to look subtle and still hold a laptop this big.',
+        lead: 'Working from a laptop or computer is terrible for your posture.',
         body: [
-          'Most backpacks on the current market that will hold a laptop this large look bulky and awkward. The few that don’t are highly priced.',
+          'Students and workers who spend long hours in front of a screen don’t realize the toll it takes on their necks until it’s hurting. The industry lacks preventative measures for this.',
         ],
       },
       process: {
-        lead: 'Sketching and research are done, and I’m in the middle of patterning.',
+        lead: 'How can a wearable device correct neck posture before it gets to the point of hurting?',
+        body: [
+          'Neck braces and large wearables exist, but nobody wants to bring those with them to work.',
+          'Once I decided on a concept through sketching, clay modeling helped me determine a form that would be most comfortable.',
+        ],
         media: [
-          vela(
-            'sketches-01.webp',
-            1073,
-            1425,
-            'A page of ten pencil sketches exploring backpack shapes: flap tops, a roll top, zippered shells and mesh side pockets',
+          posture(
+            'form-studies.webp',
+            1500,
+            2000,
+            'Five small white clay form studies of the ear hook, each with a different curve, on a gridded cutting mat',
           ),
-          vela(
-            'sketches-02.webp',
-            571,
-            781,
-            'A second page of backpack sketches, including an insulated food compartment and a slide-out lunchbox',
+          posture(
+            'scan-01.webp',
+            1418,
+            901,
+            'A 3D scan of the clay ear hook model open in Fusion 360: a smooth, curved C-shaped form shown as a gray mesh',
+            '3D scan of the clay model',
           ),
-          vela(
-            'sketches-03.webp',
-            1420,
-            1098,
-            'Orthographic pencil drawing of one backpack design, showing the front, back, both sides, top and bottom',
-          ),
-          vela(
-            'sketches-04.webp',
-            1408,
-            1061,
-            'Three-quarter pencil sketch of the backpack with a water bottle tucked into its side pocket',
-          ),
+          posture('print-01.webp', 1852, 2000, 'Two gray 3D-printed ear hook prototypes resting on a gridded cutting mat'),
         ],
       },
-      // Extra sections after Process & Research, in order.
       stages: [
         {
-          title: 'Paper Modeling',
+          title: 'User Interface',
           media: [
-            vela(
-              'paper-model-worn.webp',
-              1500,
-              2000,
-              'Side view of the paper model being worn over a gray hoodie, showing how far it sits off the back',
+            posture(
+              'ui-01.webp',
+              1218,
+              749,
+              'Companion app screens laid out side by side: a home screen with a green Good posture status, device settings with an alert timer and sensitivity options, two versions of an analytics screen with a posture score, charts and a weekly overview, and a blank account settings screen',
             ),
-            vela(
-              'paper-model-01.webp',
-              1500,
-              2000,
-              'Full-size paper model of the backpack body, built from white paper and masking tape, standing on a cutting mat',
+            posture(
+              'ui-02.webp',
+              1188,
+              715,
+              'Refined companion app screens linked by prototype arrows: the home screen connects to a stats screen with charts and achievements, a profile screen with device and usage details, and a posture timer screen with sensitivity presets',
             ),
-          ],
-        },
-        {
-          title: 'First Muselin Model',
-          media: [
-            vela(
-              'model-01-pattern.webp',
-              2000,
-              1302,
-              'Labeled paper pattern pieces laid out on a table: gussets, main body panels, shoulder straps, pockets and the laptop pocket',
-            ),
-            vela(
-              'model-01.webp',
-              2000,
-              1331,
-              'The sewn first model in two pieces: a boxy laptop pocket on the left and the main body with shoulder straps on the right',
-            ),
-          ],
-        },
-        {
-          title: 'Second Muselin Model',
-          media: [
-            vela(
-              'model-02-pattern.webp',
-              2000,
-              1432,
-              'Revised paper pattern pieces for the second model laid out on a gridded cutting mat, each one labeled',
-            ),
-            vela(
-              'model-02-pinned.webp',
-              2000,
-              1500,
-              'Paper pattern pieces pinned onto fabric before cutting: front pocket, side panel, bottom pocket and the top and bottom gussets',
-            ),
-            vela('model-02-worn.webp', 1500, 2000, 'Back view of the second model being worn over a maroon hoodie'),
-            vela('model-02.webp', 1500, 2000, 'The second model lying on a white backdrop, showing its boxy shape and front panel'),
           ],
         },
       ],
+      solution: {
+        lead: 'A wearable that gently reminds you of your bad posture.',
+        body: [
+          'The device sits on your ear and, once calibrated, gives you gentle haptic feedback when your posture is off for more than a set number of seconds.',
+        ],
+        media: [
+          posture(
+            'final-03.webp',
+            1284,
+            752,
+            'The final Posture Guard earpiece with its five lights glowing and curved lines beside it showing the device vibrating',
+          ),
+        ],
+      },
     },
   },
 ]

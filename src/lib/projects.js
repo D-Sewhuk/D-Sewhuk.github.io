@@ -44,10 +44,14 @@ export function getSections(project) {
   ]
 }
 
-/** The individual images inside a media list — sliders and sketch grids opened up, tables skipped. */
+/**
+ * The individual images inside a media list — sliders and sketch grids opened
+ * up, tables skipped. Documents are skipped too: their pages page through on
+ * their own rather than mixing into the project's photos.
+ */
 export function flattenMedia(media = []) {
   return media.flatMap((item) => {
-    if (item.type === 'table') return []
+    if (item.type === 'table' || item.type === 'document') return []
     if (item.type === 'compare') return [item.before, item.after]
     if (item.type === 'grid' || item.type === 'slideshow' || item.type === 'row') return item.items ?? []
     return [item]

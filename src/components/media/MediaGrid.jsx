@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { groupMedia } from '../../lib/projects'
 import { reveal } from '../../lib/motion'
 import BeforeAfterSlider from './BeforeAfterSlider'
+import DocumentPages from './DocumentPages'
 import Figure from './Figure'
 import ImageGrid from './ImageGrid'
 import ImageRow from './ImageRow'
@@ -51,6 +52,10 @@ export default function MediaGrid({ media, onOpen, className = '' }) {
 
         if (item.type === 'table') {
           return <InfoTable key={i} title={item.title} rows={item.rows} />
+        }
+
+        if (item.type === 'document') {
+          return <DocumentPages key={i} title={item.title} description={item.description} pages={item.pages} />
         }
 
         if (item.type === 'grid') {

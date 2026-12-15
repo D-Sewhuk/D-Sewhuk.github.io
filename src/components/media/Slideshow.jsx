@@ -87,7 +87,7 @@ export default function Slideshow({ items = [], caption, onOpen }) {
       <div className="mt-4 flex items-center justify-between gap-6">
         <figcaption className="text-sm text-graphite">
           {caption && <span>{caption} · </span>}
-          {items.length} photos
+          {items.length} {items.length === 1 ? 'photo' : 'photos'}
         </figcaption>
         <div className="flex gap-2">
           <button

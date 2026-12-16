@@ -28,7 +28,7 @@
 //                      by default; give each page a caption for its title
 // Portrait images sit side by side in pairs; landscape images run full width.
 // Add `span: 'full'` or `span: 'half'` to an image to override that, or
-// `span: 'bleed'` to run a wide image edge to edge as a section's hero.
+// `span: 'bleed'` to run a wide image almost edge to edge as a section's hero.
 // `full` on an image is an optional higher-resolution file for the lightbox.
 // ---------------------------------------------------------------------------
 

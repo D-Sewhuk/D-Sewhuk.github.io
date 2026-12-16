@@ -15,7 +15,7 @@ const FULL = '100vw'
 /**
  * Lays out a section's media: portrait images pair up side by side on
  * desktop, landscape images, before/after sliders and sketch grids run full
- * width, `span: 'bleed'` images run edge to edge, `row`s stay side by side,
+ * width, `span: 'bleed'` images run almost edge to edge, `row`s stay side by side,
  * and everything else stacks into one column on phones.
  */
 export default function MediaGrid({ media, onOpen, className = '' }) {
@@ -67,7 +67,7 @@ export default function MediaGrid({ media, onOpen, className = '' }) {
         }
 
         if (item.span === 'bleed') {
-          // Edge to edge; a square crop of the centre on phones, where a wide
+          // Almost edge to edge; a square crop of the centre on phones, where a wide
           // frame would leave the subject tiny.
           return (
             <Figure

@@ -45,7 +45,7 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Page container: 16px gutters on phones, up to 56px on large screens. */
+/* Page container: 16–18px gutters on phones, up to 96px on large screens. */
 @utility shell {
   width: 100%;
   max-width: 1680px;
@@ -53,12 +53,13 @@
   padding-inline: var(--shell-pad);
 }
 
-/* Inside a shell, runs out to the container's edges (the screen edges below
-   1680px) — used for an extra-large image. Its caption stays on the grid. */
+/* Inside a shell, runs out almost to the container's edges (the screen edges
+   below 1680px), stopping --edge-gap short — used for an extra-large image.
+   Its caption stays on the grid. */
 @utility bleed {
-  margin-inline: calc(var(--shell-pad) * -1);
+  margin-inline: calc((var(--shell-pad) - var(--edge-gap)) * -1);
   & > figcaption {
-    padding-inline: var(--shell-pad);
+    padding-inline: calc(var(--shell-pad) - var(--edge-gap));
   }
 }
 
@@ -104,7 +105,19 @@
 
 @layer base {
   :root {
+    /* Empty space either side of the page's content. Phones keep a slim
+       gutter and let extra-large images run edge to edge. */
     --shell-pad: clamp(1rem, 0.4rem + 3vw, 3.5rem);
+    --edge-gap: 0px;
+  }
+
+  /* Tablets and up: a wider margin, and even extra-large images stop
+     short of the sides of the screen. */
+  @media (width >= 48rem) {
+    :root {
+      --shell-pad: clamp(1.25rem, 0.5rem + 5vw, 6rem);
+      --edge-gap: 1rem;
+    }
   }
 
   html {

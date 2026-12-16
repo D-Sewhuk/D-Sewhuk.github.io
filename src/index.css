@@ -105,6 +105,9 @@
 @layer base {
   :root {
     --shell-pad: clamp(1rem, 0.4rem + 3vw, 3.5rem);
+    /* Tallest an image may be on a page: the screen minus the header and a
+       little air, so a photo always fits whole. Taller ones shrink and centre. */
+    --media-max-h: calc(100svh - 8rem);
   }
 
   html {

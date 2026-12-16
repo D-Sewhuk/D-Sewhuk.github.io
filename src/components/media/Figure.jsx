@@ -5,13 +5,16 @@ import Img from './Img'
 
 /**
  * A captioned image that opens in the lightbox. Keeps its aspect ratio while loading.
+ * Never taller than the screen: a tall one narrows and centres instead.
  * `frameClassName` replaces the frame's shape with classes; the photo's own
  * ratio is available to them as `--ar`.
  */
 export default function Figure({ image, onOpen, ratio, priority = false, sizes, className = '', frameClassName }) {
   const natural = `${image.width} / ${image.height}`
+  // Widest the frame can be while staying within --media-max-h tall.
+  const fit = frameClassName ? undefined : { maxWidth: `calc(var(--media-max-h) * ${ratio ?? image.width / image.height})` }
   return (
-    <motion.figure className={className} {...(priority ? {} : reveal())}>
+    <motion.figure className={`${fit ? 'mx-auto w-full' : ''} ${className}`} style={fit} {...(priority ? {} : reveal())}>
       <button
         type="button"
         onClick={onOpen}

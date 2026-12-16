@@ -9,7 +9,9 @@
 //
 // Every section (challenge / process / solution) is optional. Add
 // `stages: [{ title: 'Paper Modeling', ... }]` for extra sections between
-// Process and Final Solution. Every section's `media` list accepts:
+// Process and Final Solution. A section can hold titled parts under it with
+// `subsections: [{ title, lead, body, media }, ...]` (numbered 03.1, 03.2…).
+// Every section's `media` list accepts:
 //   - an image:        img('file.jpg', width, height, 'Alt text', 'Caption')
 //   - a before/after:  { type: 'compare', before: img(...), after: img(...),
 //                        beforeLabel, afterLabel, caption }
@@ -23,6 +25,10 @@
 //                      — a collapsible list (parts, specs) under the text column
 //   - a row:           { type: 'row', items: [img(...), ...], caption }
 //                      — a few photos side by side at one height, none cropped
+//   - a sequence:      { type: 'sequence', items: [img(...), ...], caption }
+//                      — photos that tell a story in order, as numbered equal
+//                      panels, three across (two on phones); an image's own
+//                      caption shows beside its number
 //   - a document:      { type: 'document', title, description, pages: [img(...), ...] }
 //                      — pages of a PDF (a tech pack) saved as images, closed
 //                      by default; give each page a caption for its title
@@ -39,7 +45,8 @@
  *   beforeLabel?: string, afterLabel?: string, caption?: string }} Compare
  * @typedef {{ lead?: string, body?: string[], media?: (Image | Compare)[],
  *   stats?: { value: string, label: string }[],
- *   specs?: { label: string, value: string }[] }} Section
+ *   specs?: { label: string, value: string }[],
+ *   subsections?: { title: string, lead?: string, body?: string[], media?: (Image | Compare)[] }[] }} Section
  * @typedef {{
  *   slug: string, status: 'complete' | 'in-progress', title: string,
  *   tagline?: string, year: string, discipline: string,
@@ -806,6 +813,111 @@ export const projects = [
         ],
       },
       stages: [
+        {
+          title: 'Proposed Concepts',
+          // Each concept gets its own heading and a numbered photo sequence.
+          // Add `lead` or `body` to one for text under its heading; one left
+          // empty shows a "work in progress" note.
+          subsections: [
+            {
+              title: 'Horizontal Hive',
+              media: [
+                {
+                  type: 'sequence',
+                  items: [
+                    hive(
+                      'horizontal-01.webp',
+                      1500,
+                      2000,
+                      'Pink foam model of the horizontal hive closed on a table, with hands lifting the lid at one end',
+                    ),
+                    hive(
+                      'horizontal-02.webp',
+                      1500,
+                      2000,
+                      'The lid lifted open on its hinge, showing a row of frames hanging side by side inside the box, with a hand reaching for one',
+                    ),
+                    hive(
+                      'horizontal-03.webp',
+                      1500,
+                      2000,
+                      'With the lid held open, a hand lifts a single frame straight up out of the box',
+                    ),
+                  ],
+                },
+              ],
+            },
+            {
+              title: 'Modular Hive',
+              media: [
+                {
+                  type: 'sequence',
+                  items: [
+                    hive(
+                      'modular-01.webp',
+                      1500,
+                      2000,
+                      'Pink foam model of the modular hive closed on a table: a box under a flat lid, with a latch along the bottom of its front and a handle on its side',
+                    ),
+                    hive(
+                      'modular-02.webp',
+                      1500,
+                      2000,
+                      'Close-up of the latch at the base of the box: a foam bar held by two small tabs across the seam between the box and its base',
+                    ),
+                    hive('modular-03.webp', 1500, 2000, 'A hand sliding the latch bar out from under the box'),
+                    hive(
+                      'modular-04.webp',
+                      1500,
+                      2000,
+                      'A hand pulling the front panel away from the box, showing the inside of the module and an entrance slot near its base',
+                    ),
+                    hive(
+                      'modular-05.webp',
+                      1500,
+                      2000,
+                      'Two modules on a table, an open frame section between them, with a hand on each lid sliding them toward each other',
+                    ),
+                    hive(
+                      'modular-06.webp',
+                      1500,
+                      2000,
+                      'The two modules pushed together into one long hive, with a hand pressing on each lid',
+                    ),
+                  ],
+                },
+              ],
+            },
+            {
+              title: 'Sliding Frames',
+              media: [
+                {
+                  type: 'sequence',
+                  items: [
+                    hive(
+                      'sliding-01.webp',
+                      1500,
+                      2000,
+                      'Two foam hive boxes stacked on a table, with hands reaching for the pair of doors on the front of the top box',
+                    ),
+                    hive(
+                      'sliding-02.webp',
+                      1500,
+                      2000,
+                      'The two front doors of the top box swung open, showing the edges of the frames inside',
+                    ),
+                    hive(
+                      'sliding-03.webp',
+                      1500,
+                      2000,
+                      'With both doors held open, a hand slides a frame straight out of the front of the top box',
+                    ),
+                  ],
+                },
+              ],
+            },
+          ],
+        },
         {
           title: 'Vision',
           lead: 'There will be three versions: one for a yard, one for a driveway, and one for a balcony.',

@@ -6,6 +6,7 @@ import DocumentPages from './DocumentPages'
 import Figure from './Figure'
 import ImageGrid from './ImageGrid'
 import ImageRow from './ImageRow'
+import ImageSequence from './ImageSequence'
 import InfoTable from './InfoTable'
 import Slideshow from './Slideshow'
 
@@ -16,6 +17,7 @@ const FULL = '100vw'
  * Lays out a section's media: portrait images pair up side by side on
  * desktop, landscape images, before/after sliders and sketch grids run full
  * width, `span: 'bleed'` images run almost edge to edge, `row`s stay side by side,
+ * `sequence`s show numbered panels in order,
  * and everything else stacks into one column on phones.
  */
 export default function MediaGrid({ media, onOpen, className = '' }) {
@@ -64,6 +66,10 @@ export default function MediaGrid({ media, onOpen, className = '' }) {
 
         if (item.type === 'row') {
           return <ImageRow key={i} items={item.items} caption={item.caption} onOpen={onOpen} />
+        }
+
+        if (item.type === 'sequence') {
+          return <ImageSequence key={i} items={item.items} caption={item.caption} onOpen={onOpen} />
         }
 
         if (item.span === 'bleed') {

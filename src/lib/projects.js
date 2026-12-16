@@ -53,16 +53,22 @@ export function flattenMedia(media = []) {
   return media.flatMap((item) => {
     if (item.type === 'table' || item.type === 'document') return []
     if (item.type === 'compare') return [item.before, item.after]
-    if (item.type === 'grid' || item.type === 'slideshow' || item.type === 'row') return item.items ?? []
+    if (['grid', 'slideshow', 'row', 'sequence'].includes(item.type)) return item.items ?? []
     return [item]
   })
 }
+
+/** A section's images, its subsections' included, in page order. */
+export const sectionImages = (section) => [
+  ...flattenMedia(section.media),
+  ...(section.subsections ?? []).flatMap((subsection) => flattenMedia(subsection.media)),
+]
 
 /** Every image on a project page, in page order — the lightbox gallery. */
 export function getProjectImages(project) {
   const hero = project.hero ?? project.cover
   const images = hero ? [hero] : []
-  for (const { section } of getSections(project)) images.push(...flattenMedia(section.media))
+  for (const { section } of getSections(project)) images.push(...sectionImages(section))
   return images
 }
 

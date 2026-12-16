@@ -25,7 +25,7 @@ export const site = {
   resume: {
     href: `${base}resume.pdf`,
     fileName: 'Deven-Sewhuk-Resume.pdf',
-    updated: 'Nov 2026',
+    updated: 'Dec 2026',
   },
 
   // Leave href empty to hide a link.

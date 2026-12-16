@@ -456,37 +456,32 @@ export const projects = [
         },
         {
           title: 'Third Prototype',
+          // Two by two: portrait photos pair up, left to right, then the next row.
           media: [
-            {
-              // Photos side by side, left to right, all at one height.
-              type: 'row',
-              items: [
-                vela(
-                  'prototype-03-01.webp',
-                  1500,
-                  2000,
-                  'The shoulder straps sewn from gray diamond-patterned fabric, laid flat on a cutting mat with black buckles at their ends and loose gray webbing',
-                ),
-                vela(
-                  'prototype-03-02.webp',
-                  1500,
-                  2000,
-                  'Back of the third prototype lying on a white backdrop, with the patterned shoulder straps sewn on over a cream canvas lining',
-                ),
-                vela(
-                  'prototype-03-03.webp',
-                  1500,
-                  2000,
-                  'Side view of the third prototype standing upright, showing a shoulder strap’s cream underside and the gray webbing and buckle at its end',
-                ),
-                vela(
-                  'prototype-03-04.webp',
-                  1326,
-                  1925,
-                  'Mirror photo of the third prototype being worn over a black T-shirt, seen from behind',
-                ),
-              ],
-            },
+            vela(
+              'prototype-03-01.webp',
+              1500,
+              2000,
+              'The shoulder straps sewn from gray diamond-patterned fabric, laid flat on a cutting mat with black buckles at their ends and loose gray webbing',
+            ),
+            vela(
+              'prototype-03-02.webp',
+              1500,
+              2000,
+              'Back of the third prototype lying on a white backdrop, with the patterned shoulder straps sewn on over a cream canvas lining',
+            ),
+            vela(
+              'prototype-03-03.webp',
+              1500,
+              2000,
+              'Side view of the third prototype standing upright, showing a shoulder strap’s cream underside and the gray webbing and buckle at its end',
+            ),
+            vela(
+              'prototype-03-04.webp',
+              1326,
+              1925,
+              'Mirror photo of the third prototype being worn over a black T-shirt, seen from behind',
+            ),
           ],
         },
       ],

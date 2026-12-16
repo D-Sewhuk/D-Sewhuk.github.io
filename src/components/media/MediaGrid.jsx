@@ -28,13 +28,8 @@ export default function MediaGrid({ media, onOpen, className = '' }) {
         if (row.kind === 'pair') {
           // Both frames take the narrower photo's shape so the row lines up.
           const ratio = Math.min(...row.items.map((item) => item.width / item.height))
-          // The pair narrows as one so both photos stay within --media-max-h tall.
           return (
-            <div
-              key={i}
-              className="mx-auto grid w-full gap-4 md:grid-cols-2 md:gap-6"
-              style={{ maxWidth: `calc(var(--media-max-h) * ${ratio * 2} + 1.5rem)` }}
-            >
+            <div key={i} className="grid gap-4 md:grid-cols-2 md:gap-6">
               {row.items.map((item) => (
                 <Figure key={item.src} image={item} ratio={ratio} sizes={HALF} onOpen={() => onOpen(item)} />
               ))}
@@ -73,8 +68,7 @@ export default function MediaGrid({ media, onOpen, className = '' }) {
 
         if (item.span === 'bleed') {
           // Edge to edge; a square crop of the centre on phones, where a wide
-          // frame would leave the subject tiny. On larger screens it keeps its
-          // shape unless that's taller than --media-max-h, then crops top and bottom.
+          // frame would leave the subject tiny.
           return (
             <Figure
               key={i}
@@ -82,7 +76,7 @@ export default function MediaGrid({ media, onOpen, className = '' }) {
               sizes={FULL}
               onOpen={() => onOpen(item)}
               className="bleed"
-              frameClassName="aspect-square md:aspect-[var(--ar)] md:max-h-[var(--media-max-h)]"
+              frameClassName="aspect-square md:aspect-[var(--ar)]"
             />
           )
         }

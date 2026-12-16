@@ -111,6 +111,31 @@ export const projects = [
           'When people invite technology into their living rooms, they shouldn’t have to sacrifice the warmth of their home. I focused on designing a hub that disappears into the background until the moment it is needed.',
         ],
         media: [
+          sona(
+            'ideation-01.webp',
+            2000,
+            1440,
+            'Pen sketch of a person seen from behind in a gallery, hands clasped, looking at a wall hung with small tile forms of different shapes, beside two shelves holding more forms',
+            'Ideation sketch',
+          ),
+          {
+            type: 'row',
+            caption: 'Form exploration',
+            items: [
+              sona(
+                'ideation-02.webp',
+                2000,
+                1458,
+                'Pen sketch of nine thin tile forms in perspective: flat slabs, panels that curve up at one edge, a wavy sheet, a slab with a long slot cut into its face, and a shallow pyramid',
+              ),
+              sona(
+                'ideation-03.webp',
+                2000,
+                1452,
+                'Pen sketch of seven chunkier tile forms with hatched sides: rounded blocks, a half-cylinder, a peaked prism, a faceted star-shaped dome, and a stepped base with a notch cut into one side',
+              ),
+            ],
+          },
           {
             type: 'row',
             items: [
@@ -135,7 +160,7 @@ export const projects = [
             1990,
             1445,
             'Sona Tile open in Fusion 360: the curved tile cover and the flat tile base shown apart, with the electronics as simple blocks beside them and a parts list that includes an ESP32 microcontroller, microphone, speaker, LiPo battery and LED ring',
-            'CAD model in Fusion 360, with the parts spread apart',
+            'CAD model in Fusion 360',
           ),
           sona(
             'exploded-01.webp',

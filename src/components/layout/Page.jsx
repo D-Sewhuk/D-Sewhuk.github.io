@@ -1,8 +1,18 @@
 import { motion } from 'framer-motion'
+import { useEffect } from 'react'
+import { pageTitle } from '../../lib/meta'
 import { EASE } from '../../lib/motion'
 
-/** Wraps every route so pages fade/rise in and fade out on navigation. */
-export default function Page({ children, className = '' }) {
+/**
+ * Wraps every route so pages fade/rise in and fade out on navigation.
+ * `title` names the page in the browser tab ("About — Deven Sewhuk");
+ * leave it out on the homepage.
+ */
+export default function Page({ children, className = '', title }) {
+  useEffect(() => {
+    document.title = pageTitle(title)
+  }, [title])
+
   return (
     <motion.main
       id="main"

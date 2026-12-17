@@ -38,7 +38,7 @@ export default function About() {
   const socials = site.socials.filter((s) => s.href)
 
   return (
-    <Page>
+    <Page title="About">
       <section className="shell pt-28 md:pt-40">
         <p className="eyebrow text-graphite">About</p>
         <motion.h1
@@ -68,13 +68,13 @@ export default function About() {
             ))}
           </motion.div>
 
-          {/* Résumé */}
+          {/* Resume */}
           <motion.div
             className="mt-12 flex flex-col gap-5 border border-line bg-paper-2/60 p-5 sm:flex-row sm:items-center sm:justify-between md:mt-16 md:p-6"
             {...reveal(0.1)}
           >
             <div>
-              <p className="font-medium">Résumé</p>
+              <p className="font-medium">Resume</p>
               <p className="eyebrow mt-1 text-graphite">PDF · Updated {resume.updated}</p>
             </div>
             <Magnetic>

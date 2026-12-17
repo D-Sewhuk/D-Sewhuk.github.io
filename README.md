@@ -16,10 +16,10 @@ npm run preview    # serve the production build locally
 | What | File |
 | --- | --- |
 | Projects (all content, images, order) | `src/data/projects.js` |
-| Name, email, hero headline, About page, résumé, socials | `src/data/site.js` |
+| Name, email, hero headline, About page, resume, socials | `src/data/site.js` |
 | Project images | `public/projects/<slug>/` |
 | Beyond Design (hobbies + bike trip page) | `src/data/beyond.js`, photos in `public/beyond/` |
-| Résumé PDF | `public/resume.pdf` |
+| Resume PDF | `public/resume.pdf` |
 | Colours, type scale, spacing tokens | `src/index.css` (`@theme`) |
 
 ### Adding a project
@@ -86,4 +86,6 @@ src/
 
 ## Deploying
 
-Any static host works (Vercel, Netlify, Cloudflare Pages). Because the site uses client-side routes (`/work/...`, `/about`), configure the host to serve `index.html` for unknown paths. For GitHub Pages under a sub-path, set `base: '/repo-name/'` in `vite.config.js` — all image and résumé paths already follow it.
+Any static host works (Vercel, Netlify, Cloudflare Pages). Because the site uses client-side routes (`/work/...`, `/about`), configure the host to serve `index.html` for unknown paths. For GitHub Pages under a sub-path, set `base: '/repo-name/'` in `vite.config.js` — all image and resume paths already follow it.
+
+`npm run build` also runs `scripts/prerender.mjs`, which gives every page (listed in `src/lib/meta.js`) its own HTML file, title, description and 1200 × 630 share picture in `dist/share/`. That way a link shared on LinkedIn, in a text or on Google shows a proper preview and loads without a "not found" status. A new project gets one automatically from its cover and tagline; `url` and `shareProjects` in `src/data/site.js` set the site's address and the homepage picture.

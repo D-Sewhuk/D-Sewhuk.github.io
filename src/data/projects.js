@@ -361,7 +361,7 @@ export const projects = [
     tagline: 'A backpack made to carry a mobile workstation.',
     year: '2026',
     discipline: 'Soft Goods',
-    tools: ['Sketching', 'Patterning', 'Paper modeling', 'Muselin modeling', 'Sewing'],
+    tools: ['Sketching', 'Patterning', 'Paper modeling', 'Muslin modeling', 'Sewing'],
     cover: vela(
       'cover.webp',
       2000,
@@ -426,7 +426,7 @@ export const projects = [
           ],
         },
         {
-          title: 'First Muselin Prototype',
+          title: 'First Muslin Prototype',
           media: [
             vela(
               'model-01-pattern.webp',
@@ -443,7 +443,7 @@ export const projects = [
           ],
         },
         {
-          title: 'Second Muselin Prototype',
+          title: 'Second Muslin Prototype',
           media: [
             vela(
               'model-02-pattern.webp',
@@ -713,13 +713,14 @@ export const projects = [
     slug: 'smart-hive',
     status: 'in-progress',
     title: 'Smart Hive',
+    tagline: 'A beehive designed to eliminate the early hurdles of beekeeping.',
     year: '2026',
     discipline: 'Agriculture',
     tools: ['Sketching', 'Adobe Suite', 'Low-fidelity foam modeling'],
     progress: {
-      phase: 'Prototyping',
-      percent: 50,
-      updated: 'Nov 2026',
+      phase: 'Developing',
+      percent: 60,
+      updated: 'Dec 2026',
       note: 'My most exciting work yet, and my senior capstone project.',
     },
     cover: hive(

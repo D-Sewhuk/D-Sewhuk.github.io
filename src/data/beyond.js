@@ -162,7 +162,12 @@ export const beyond = {
       title: 'Weightlifting',
       caption:
         'Lifting weights keeps me grounded. I’ve been lifting weights for 8 years in between sports seasons and other commitments.',
-      // No photo yet: the card shows a plain grey box. Add `image: photo(…)` to fill it.
+      image: photo(
+        'weightlifting.webp',
+        1500,
+        2000,
+        'Gym mirror photo with friends, one holding a curl bar, behind a rack of dumbbells',
+      ),
     },
   ],
 }

@@ -400,7 +400,7 @@ function photoSvg([W, H], label, index) {
   ].join('')
 }
 
-// Minimal one-page PDF so the résumé download works out of the box.
+// Minimal one-page PDF so the resume download works out of the box.
 function placeholderPdf() {
   const content = [
     'BT /F1 28 Tf 72 700 Td (Resume placeholder) Tj ET',

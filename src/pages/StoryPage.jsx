@@ -40,7 +40,7 @@ export default function StoryPage() {
   ]
 
   return (
-    <Page>
+    <Page title={headline}>
       <article>
         <header className="shell pt-28 md:pt-40">
           <BackLink to="/about#beyond">{beyond.title}</BackLink>

@@ -47,7 +47,7 @@ export default function ProjectPage() {
   const meta = [tools?.length ? ['Tools', tools.join(', ')] : null, ['Year', year]].filter(Boolean)
 
   return (
-    <Page>
+    <Page title={title}>
       <article>
         <header className="shell pt-28 md:pt-40">
           <BackLink to={wip ? '/#in-progress' : '/#work'}>All work</BackLink>

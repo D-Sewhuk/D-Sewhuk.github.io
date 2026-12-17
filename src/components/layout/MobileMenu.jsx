@@ -112,7 +112,7 @@ export default function MobileMenu({ open, onClose }) {
                 className="flex items-center justify-between border border-white/15 px-4 py-4"
               >
                 <span>
-                  <span className="block font-medium">Download résumé</span>
+                  <span className="block font-medium">Download resume</span>
                   <span className="eyebrow mt-1 block text-ash">PDF · Updated {site.resume.updated}</span>
                 </span>
                 <Download size={20} />

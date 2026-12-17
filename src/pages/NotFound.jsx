@@ -4,7 +4,7 @@ import { ArrowLeft } from '../components/ui/Icons'
 
 export default function NotFound() {
   return (
-    <Page>
+    <Page title="Page not found">
       <section className="shell flex min-h-[70svh] flex-col justify-end pb-24 pt-32">
         <p className="eyebrow text-graphite">404</p>
         <h1 className="title text-title mt-5 max-w-[16ch] font-semibold">Nothing on the bench here.</h1>

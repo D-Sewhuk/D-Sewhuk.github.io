@@ -115,7 +115,7 @@ export const projects = [
       process: {
         lead: 'Designing for ambient integration.',
         body: [
-          'When people invite technology into their living rooms, they shouldn’t have to sacrifice the warmth of their home. I focused on designing a hub that disappears into the background until the moment it is needed.',
+          'When people invite technology into their living rooms, they shouldn’t have to sacrifice the warmth of their home. I focused on designing a hub that disappears into the background until it is needed.',
         ],
         media: [
           sona(
@@ -369,7 +369,7 @@ export const projects = [
       'The finished navy tech backpack on white, seen from the front three-quarter with its flat front pocket and the zipper running over the top',
     ),
     // Rename any standard section heading for this project only.
-    sectionTitles: { solution: 'Final Product' },
+    sectionTitles: { process: 'Planning', solution: 'Final Product' },
     sections: {
       challenge: {
         lead: 'It’s near impossible for a backpack to look subtle and still hold a laptop this big.',
@@ -378,7 +378,6 @@ export const projects = [
         ],
       },
       process: {
-        lead: 'Sketching and research are done, and I’m in the middle of patterning.',
         media: [
           vela(
             'sketches-01.webp',
@@ -579,12 +578,12 @@ export const projects = [
       challenge: {
         lead: 'Headphones notoriously have a shorter life than most people hope.',
         body: [
-          'Ear pads wear away, electronic components break, and when they do, the whole thing is scrapped. Morph headphones allow the user to replace parts and extend the life of their device.',
+          'Ear pads wear away and electronic components break. When they do, the whole thing is scrapped. Morph headphones allow the user to replace parts and extend the life of their device.',
         ],
       },
       process: {
         lead: 'Focusing on the user.',
-        body: ['Quality and comfort without compromising personal style. Each component can be personally stylized.'],
+        body: ['Quality and comfort without compromising personal style. Each component can be customized by the user, and replaced later on.'],
         media: [
           {
             type: 'slideshow',
@@ -744,7 +743,6 @@ export const projects = [
         media: [
           {
             type: 'grid',
-            caption: 'Sketchbook pages, in order. Select any page to see it full size.',
             items: [
               hive(
                 'sketch-01.webp',
@@ -765,50 +763,7 @@ export const projects = [
                 'Sketches of shallow, medium and deep frame sizes, hinged and folding frames, and tangential and radial honey extractors',
               ),
               hive('sketch-04.webp', 975, 1293, 'Sketches of an uncapping tray, a frame track, a spinning extractor and a heated frame stand'),
-              hive(
-                'sketch-05.webp',
-                979,
-                1270,
-                'A long hive on legs with design notes on ventilation, a minimal exterior, low cost and material, a height study, and German balcony hives',
-              ),
-              hive(
-                'sketch-06.webp',
-                972,
-                1226,
-                'A long hive with separate lids, a wheeled version for portability, and a tilting version for accessibility',
-              ),
-              hive('sketch-07.webp', 986, 1293, 'Leg options, adjustable legs, and two-queen systems that share one honey super'),
-              hive(
-                'sketch-08.webp',
-                1299,
-                982,
-                'The Smart Hive concept: two long hives on legs with a shared honey super between them, and a note asking about solar',
-              ),
-              hive('sketch-09.webp', 1130, 858, 'Appearance studies: four long hives with cushioned, gabled, flat and arched lids'),
-              hive('sketch-10.webp', 1095, 847, 'More appearance studies: long hives with gable, hip, sloped and arched roofs'),
-              hive('sketch-11.webp', 1077, 834, 'Power studies: a roof covered in solar panels, a single solar strip, and a rechargeable battery drawer'),
-              hive('sketch-12.webp', 1131, 851, 'Use cases: the hive in a driveway, in a yard and on a balcony'),
-              hive('sketch-13.webp', 1137, 1523, 'Ventilation studies: screened vents with plugs, lid vents, gable louvers and a hexagonal plug'),
-              hive('sketch-14.webp', 1101, 1346, 'Roof shape studies: nine roof profiles, from gabled and hipped to arched and sloped'),
-              hive(
-                'sketch-15.webp',
-                1136,
-                1534,
-                'Body shape studies: rounded, squared, corner-capped and angled boxes, and a long hive with its frames showing under a lifted lid',
-              ),
-              hive(
-                'sketch-16.webp',
-                1550,
-                1134,
-                'Refined gable-roof long hive, with the lid open over the frames and three entrances along the front',
-              ),
               hive('sketch-17.webp', 1547, 1114, 'The long hive on legs with its lid open, showing the row of frames inside'),
-              hive(
-                'sketch-18.webp',
-                1126,
-                1546,
-                'A long hive with a hip roof, and a hive with a rounded gable roof, an end vent and three entrance landing boards',
-              ),
             ],
           },
         ],
@@ -915,6 +870,65 @@ export const projects = [
                     ),
                   ],
                 },
+              ],
+            },
+          ],
+        },
+        {
+          title: 'Refinement',
+          lead: 'After getting user feedback, I went back to sketching.',
+          media: [
+            {
+              type: 'grid',
+              items: [
+                hive(
+                  'sketch-05.webp',
+                  979,
+                  1270,
+                  'A long hive on legs with design notes on ventilation, a minimal exterior, low cost and material, a height study, and German balcony hives',
+                ),
+                hive(
+                  'sketch-06.webp',
+                  972,
+                  1226,
+                  'A long hive with separate lids, a wheeled version for portability, and a tilting version for accessibility',
+                ),
+                hive('sketch-07.webp', 986, 1293, 'Leg options, adjustable legs, and two-queen systems that share one honey super'),
+                hive(
+                  'sketch-08.webp',
+                  1299,
+                  982,
+                  'The Smart Hive concept: two long hives on legs with a shared honey super between them, and a note asking about solar',
+                ),
+                hive('sketch-09.webp', 1130, 858, 'Appearance studies: four long hives with cushioned, gabled, flat and arched lids'),
+                hive('sketch-10.webp', 1095, 847, 'More appearance studies: long hives with gable, hip, sloped and arched roofs'),
+                hive(
+                  'sketch-11.webp',
+                  1077,
+                  834,
+                  'Power studies: a roof covered in solar panels, a single solar strip, and a rechargeable battery drawer',
+                ),
+                hive('sketch-12.webp', 1131, 851, 'Use cases: the hive in a driveway, in a yard and on a balcony'),
+                hive('sketch-13.webp', 1137, 1523, 'Ventilation studies: screened vents with plugs, lid vents, gable louvers and a hexagonal plug'),
+                hive('sketch-14.webp', 1101, 1346, 'Roof shape studies: nine roof profiles, from gabled and hipped to arched and sloped'),
+                hive(
+                  'sketch-15.webp',
+                  1136,
+                  1534,
+                  'Body shape studies: rounded, squared, corner-capped and angled boxes, and a long hive with its frames showing under a lifted lid',
+                ),
+                hive(
+                  'sketch-16.webp',
+                  1550,
+                  1134,
+                  'Refined gable-roof long hive, with the lid open over the frames and three entrances along the front',
+                ),
+                hive(
+                  'sketch-18.webp',
+                  1126,
+                  1546,
+                  'A long hive with a hip roof, and a hive with a rounded gable roof, an end vent and three entrance landing boards',
+                ),
               ],
             },
           ],

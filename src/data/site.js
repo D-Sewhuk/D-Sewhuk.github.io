@@ -53,7 +53,7 @@ export const site = {
       sharePosition: '50% 20%',
     },
     bio: [
-      'I’m a fourth-year industrial design student at Rochester Institute of Technology. I’ve spent my time here building strong leadership, getting involved on my campus, and collaborating with my peers. I love being able to bring my ideas to life for other people. Being able to show others, visually, exactly what I’m thinking is the beauty of design. In my free time, I love to bike, play guitar, snowboard, fish, and weightlift.',
+      'I’m a fourth-year industrial design student at Rochester Institute of Technology. I’ve spent my time here building strong leadership, getting involved on my campus, and collaborating with my peers. I love being able to bring my ideas to life for the world. Being able to show others, visually, exactly what I’m thinking is the beauty of design. In my free time, I love to bike, play guitar, snowboard, fish, and weightlift.',
     ],
     capabilities: [
       'Product strategy & research',

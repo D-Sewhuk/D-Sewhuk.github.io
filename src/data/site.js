@@ -22,11 +22,7 @@ export const site = {
   // Homepage hero headline. Each entry is one headline, split into its lines.
   // With more than one, the hero plays through them once when the site opens
   // and stays on the last. Keep just one for a headline that never changes.
-  headlines: [
-    ['Pursuing', 'better'],
-    ['Driven by', 'improvement'],
-    ['Better than', 'yesterday'],
-  ],
+  headlines: [['Pursuing', 'better']],
   intro: 'Industrial designer with a passion for learning.',
 
   resume: {

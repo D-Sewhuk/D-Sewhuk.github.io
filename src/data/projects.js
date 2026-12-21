@@ -103,14 +103,6 @@ export const projects = [
         body: [
           'They’ve built up a reputation of being a breach of personal privacy. People unplug their speaker, cover the camera, or say “she’s listening” when guests come over. They can’t tell when a device is actually listening, so they don’t trust it.',
         ],
-        media: [
-          sona(
-            'context-01.webp',
-            822,
-            932,
-            'Sona Tile mounted on the wall of a bright home office, above a wooden desk with a laptop and lamp, beside a pink armchair and a tall potted plant',
-          ),
-        ],
       },
       process: {
         lead: 'Designing for ambient integration.',
@@ -219,13 +211,24 @@ export const projects = [
               { label: 'PAM8403 Amplifier Board', value: 'Boosts the audio signal.' },
             ],
           },
-          sona(
-            'print-01.webp',
-            1500,
-            1125,
-            'The first 3D-printed scale prototype of Sona Tile in slate blue, its curved cover sweeping up to one corner, with vent slots on the side underneath',
-            'First 3D-printed scale prototype',
-          ),
+          {
+            type: 'row',
+            items: [
+              sona(
+                'print-01.webp',
+                1500,
+                1125,
+                'The first 3D-printed scale prototype of Sona Tile in slate blue, its curved cover sweeping up to one corner, with vent slots on the side underneath',
+                'First 3D-printed scale prototype',
+              ),
+              sona(
+                'context-01.webp',
+                822,
+                932,
+                'Sona Tile mounted on the wall of a bright home office, above a wooden desk with a laptop and lamp, beside a pink armchair and a tall potted plant',
+              ),
+            ],
+          },
         ],
       },
       solution: {

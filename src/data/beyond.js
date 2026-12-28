@@ -76,7 +76,7 @@ export const beyond = {
       {
         title: 'The Hardest Day',
         body: [
-          'The hardest day by far was the second: 118 miles from Enumclaw to Yakima, Washington, straight through Mount Rainier National Park. This was our first ride that long, and the first 43 miles were straight uphill. We left at 6 a.m., and it was cold and raining. There wasn’t much of a shoulder to ride on, and huge logging trucks were passing us closer than was comfortable.',
+          'The hardest day by far was the second: 118 miles from Enumclaw to Yakima, Washington, straight through Mount Rainier National Park. This was our first ride that long, and the first 43 miles were straight uphill. We left at 6 a.m., it was cold and raining. There wasn’t much of a shoulder to ride on, and huge logging trucks were passing us closer than was comfortable.',
           'We had something to prove, and we kept telling ourselves that if we could get through that day, we could get through anything. It was true. At the top there was still snow and it was cold. We stopped to take a picture and were on our way down the other side. The next 75 miles felt like a breeze.',
         ],
       },

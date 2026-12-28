@@ -15,6 +15,9 @@
 //   - an image:        img('file.jpg', width, height, 'Alt text', 'Caption')
 //   - a before/after:  { type: 'compare', before: img(...), after: img(...),
 //                        beforeLabel, afterLabel, caption }
+//                      — add `startOnBefore: true` to open on the first image
+//                      and uncover the second by dragging left to right;
+//                      `hideLabels: true` removes the Before / After tags
 //   - a sketch grid:   { type: 'grid', items: [img(...), ...], caption }
 //                      — lots of pages as small tiles that open full size
 //   - a slideshow:     { type: 'slideshow', items: [img(...), ...], caption }
@@ -42,7 +45,7 @@
  * @typedef {{ src: string, width: number, height: number, alt: string,
  *   caption?: string, full?: string, span?: 'full' | 'half' | 'bleed', position?: string }} Image
  * @typedef {{ type: 'compare', before: Image, after: Image,
- *   beforeLabel?: string, afterLabel?: string, caption?: string }} Compare
+ *   beforeLabel?: string, afterLabel?: string, caption?: string, startOnBefore?: boolean, hideLabels?: boolean }} Compare
  * @typedef {{ lead?: string, body?: string[], media?: (Image | Compare)[],
  *   stats?: { value: string, label: string }[],
  *   specs?: { label: string, value: string }[],
@@ -993,6 +996,29 @@ export const projects = [
           'Once I decided on a concept through sketching, clay modeling helped me determine a form that would be most comfortable.',
         ],
         media: [
+          {
+            type: 'compare',
+            startOnBefore: true,
+            hideLabels: true,
+            before: posture(
+              'placement-01.webp',
+              2000,
+              1500,
+              'Line drawings of heads, shoulders and a person hunched over a laptop, with red circles marking places a posture device could go: ears, glasses, forehead, crown, neck, collar, laptop and chair',
+            ),
+            after: posture(
+              'placement-02.webp',
+              2000,
+              1500,
+              'The same drawings with device ideas in blue at those places: ear clips and hooks, a glasses clip, headband sensors, a necklace, collar clips, a laptop camera linked to a wristband, and a chair strap',
+            ),
+          },
+          posture(
+            'concepts-01.webp',
+            2000,
+            1500,
+            'Shaded concept sketches of wearable devices: a square clip shown from the front and side, a round ear clip, a headband with a square sensor, two curved ear hooks, and a thin band that loops over both ears',
+          ),
           posture(
             'form-studies.webp',
             2000,
@@ -1006,7 +1032,13 @@ export const projects = [
             'A 3D scan of the clay ear hook model open in Fusion 360: a smooth, curved C-shaped form shown as a gray mesh',
             '3D scan of the clay model',
           ),
-          posture('print-01.webp', 1852, 2000, 'Two gray 3D-printed ear hook prototypes resting on a gridded cutting mat'),
+          {
+            type: 'row',
+            items: [
+              posture('print-01.webp', 1852, 2000, 'Two gray 3D-printed ear hook prototypes resting on a gridded cutting mat'),
+              posture('print-02.webp', 1500, 2000, 'Side view of a gray 3D-printed prototype being worn, hooked over the top of the ear'),
+            ],
+          },
         ],
       },
       stages: [

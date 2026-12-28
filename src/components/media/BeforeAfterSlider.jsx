@@ -18,6 +18,9 @@ const capture = (el, pointerId) => {
  * Drag between two aligned images (e.g. concept sketch → final render).
  * Mouse: press and drag anywhere. Touch: swipe sideways (vertical swipes
  * still scroll the page) or tap to jump. Keyboard: arrow keys, Home / End.
+ *
+ * Opens half and half, `before` on the left. With `startOnBefore` it opens on
+ * `before` alone, handle at the left edge; dragging right uncovers `after`.
  */
 export default function BeforeAfterSlider({
   before,
@@ -25,8 +28,14 @@ export default function BeforeAfterSlider({
   beforeLabel = 'Before',
   afterLabel = 'After',
   caption,
+  startOnBefore = false,
+  hideLabels = false,
   onExpand,
 }) {
+  const start = startOnBefore ? 7 : 50
+  // The left image is clipped at the handle; the right one sits underneath.
+  const [left, right] = startOnBefore ? [after, before] : [before, after]
+  const [leftLabel, rightLabel] = startOnBefore ? [afterLabel, beforeLabel] : [beforeLabel, afterLabel]
   const frameRef = useRef(null)
   const handleRef = useRef(null)
   const drag = useRef(null)
@@ -34,25 +43,25 @@ export default function BeforeAfterSlider({
   const reduceMotion = useReducedMotion()
   const inView = useInView(frameRef, { once: true, amount: 0.6 })
 
-  const position = useMotionValue(50)
+  const position = useMotionValue(start)
   const clipPath = useTransform(position, (p) => `inset(0 ${100 - p}% 0 0)`)
   const handleLeft = useTransform(position, (p) => `${p}%`)
-  const beforeLabelOpacity = useTransform(position, [6, 20], [0, 1])
-  const afterLabelOpacity = useTransform(position, [80, 94], [1, 0])
+  const leftLabelOpacity = useTransform(position, [10, 24], [0, 1])
+  const rightLabelOpacity = useTransform(position, [80, 94], [1, 0])
 
   // Keep the slider's accessible value in sync without re-rendering on every frame.
   useMotionValueEvent(position, 'change', (p) => {
     const value = Math.round(p)
     handleRef.current?.setAttribute('aria-valuenow', String(value))
-    handleRef.current?.setAttribute('aria-valuetext', `${value}% ${beforeLabel}`)
+    handleRef.current?.setAttribute('aria-valuetext', `${value}% ${leftLabel}`)
   })
 
   // A small nudge the first time it scrolls into view, hinting that it moves.
   useEffect(() => {
     if (!inView || reduceMotion) return
-    const controls = animate(position, [50, 40, 60, 50], { duration: 1.6, ease: 'easeInOut', delay: 0.3 })
+    const controls = animate(position, startOnBefore ? [start, 24, start] : [50, 40, 60, 50], { duration: 1.6, ease: 'easeInOut', delay: 0.3 })
     return () => controls.stop()
-  }, [inView, reduceMotion, position])
+  }, [inView, reduceMotion, position, start, startOnBefore])
 
   const positionFor = (clientX) => {
     const r = frameRef.current.getBoundingClientRect()
@@ -127,16 +136,16 @@ export default function BeforeAfterSlider({
         onPointerCancel={onPointerEnd}
       >
         <img
-          src={after.src}
-          alt={after.alt}
+          src={right.src}
+          alt={right.alt}
           loading="lazy"
           decoding="async"
           draggable={false}
           className="absolute inset-0 h-full w-full object-cover"
         />
         <motion.img
-          src={before.src}
-          alt={before.alt}
+          src={left.src}
+          alt={left.alt}
           loading="lazy"
           decoding="async"
           draggable={false}
@@ -144,21 +153,23 @@ export default function BeforeAfterSlider({
           style={{ clipPath }}
         />
 
+        {!hideLabels && (<>
         <motion.span
           className="eyebrow pointer-events-none absolute left-3 top-3 bg-paper/85 px-2 py-1 text-ink backdrop-blur md:left-4 md:top-4"
-          style={{ opacity: beforeLabelOpacity }}
+          style={{ opacity: leftLabelOpacity }}
         >
-          {beforeLabel}
+          {leftLabel}
         </motion.span>
         <motion.span
           className="eyebrow pointer-events-none absolute right-3 top-3 bg-ink/80 px-2 py-1 text-paper backdrop-blur md:right-4 md:top-4"
-          style={{ opacity: afterLabelOpacity }}
+          style={{ opacity: rightLabelOpacity }}
         >
-          {afterLabel}
+          {rightLabel}
         </motion.span>
+        </>)}
 
         <motion.div className="pointer-events-none absolute inset-y-0 w-0" style={{ left: handleLeft }}>
-          <div className="absolute inset-y-0 w-px -translate-x-1/2 bg-paper shadow-[0_0_0_0.5px_rgb(0_0_0/0.15)]" />
+          <div className="absolute inset-y-0 w-px -translate-x-1/2 bg-paper shadow-[0_0_0_0.5px_rgb(0_0_0/0.35)]" />
           <div
             ref={handleRef}
             role="slider"
@@ -166,8 +177,8 @@ export default function BeforeAfterSlider({
             aria-label={`Compare ${beforeLabel} and ${afterLabel}`}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-valuenow={50}
-            aria-valuetext={`50% ${beforeLabel}`}
+            aria-valuenow={start}
+            aria-valuetext={`${start}% ${leftLabel}`}
             onKeyDown={onKeyDown}
             className={`pointer-events-auto absolute left-0 top-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-paper text-ink shadow-[0_8px_24px_-8px_rgb(0_0_0/0.45)] outline-offset-4 transition-[scale] duration-300 ease-out-expo md:size-14 ${
               dragging ? 'scale-90' : 'hover:scale-110'
